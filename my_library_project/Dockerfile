@@ -17,5 +17,5 @@ COPY . /app/
 # Exposer le port 8000 pour accéder à Django via le réseau
 EXPOSE 8000
 
-# Commande pour exécuter les migrations et démarrer le serveur sans cache
-CMD ["sh", "-c", "find . -name '*.pyc' -delete && python manage.py migrate && python manage.py runserver 0.0.0.0:8000"]
+# Commande pour exécuter makemigrations, migrate et démarrer le serveur
+CMD ["sh", "-c", "find . -name '*.pyc' -delete && python manage.py makemigrations && python manage.py migrate && python manage.py runserver 0.0.0.0:8000"]

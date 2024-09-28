@@ -125,7 +125,7 @@ USE_TZ = True
 STATIC_URL = '/static/'
 
 # Directory where static files are collected during development or deployment
-STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+#STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 
 # Directory to collect static files in production (after running 'collectstatic')
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
