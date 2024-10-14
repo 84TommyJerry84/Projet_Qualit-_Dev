@@ -16,9 +16,18 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from my_library_project import views  # Import de la vue 'home'
 
 from . import views
 
 urlpatterns = [
+<<<<<<< Updated upstream
     path('', views.home, name='home'),
+=======
+    path('admin/', admin.site.urls),  # URL pour l'administration
+    path('index/', views.home, name='home'),  # URL racine pour la page d'accueil
+>>>>>>> Stashed changes
 ]
+
+ 
+

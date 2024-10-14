@@ -127,6 +127,7 @@ USE_TZ = True
 
 # Path for serving static files
 STATIC_URL = '/static/'
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 
 # Directory where static files are collected during development or deployment
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
