@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 from books.models import Book
+from django.conf import settings
 
 class Borrow(models.Model):
     """
@@ -18,7 +19,7 @@ class Borrow(models.Model):
         returned (bool):
         Indique si le livre a été retourné (par défaut False).
     """
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     book = models.ForeignKey(Book, on_delete=models.CASCADE)
     borrow_date = models.DateTimeField(auto_now_add=True)
     return_date = models.DateTimeField(null=True, blank=True)

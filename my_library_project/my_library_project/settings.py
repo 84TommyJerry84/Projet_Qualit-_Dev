@@ -144,3 +144,5 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'book_list'  # Redirection après une connexion réussie
 LOGOUT_REDIRECT_URL = 'index'  # Redirection après une déconnexion
+
+AUTH_USER_MODEL = 'users.CustomUser'
