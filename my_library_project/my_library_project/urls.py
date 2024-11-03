@@ -21,7 +21,7 @@ from my_library_project import views  # Import de la vue 'home'
 urlpatterns = [
     path('admin/', admin.site.urls),  # URL pour l'administration
     path('books/', include('books.urls')),
-    path('index/', views.home, name='home'),  # URL racine pour la page d'accueil
+    path('', views.home, name='home'),  # URL racine pour la page d'accueil
 ]
 
  
