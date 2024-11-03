@@ -1,10 +1,16 @@
 from django.test import TestCase, Client
 from django.urls import reverse
 from .models import Author, Book
+from django.contrib.auth.models import User
 
 # Pour la création de tests automatisés avec Django
 class BookTests(TestCase):
     def setUp(self):
+        # Crée un utilisateur pour les tests
+        self.client = Client()
+        self.user = User.objects.create_user(username='testuser', password='testpassword')
+        self.client.login(username='testuser', password='testpassword')
+
         # Crée un auteur et un livre pour les tests
         self.author = Author.objects.create(first_name="John", last_name="Doe")
         self.book = Book.objects.create(
@@ -15,7 +21,6 @@ class BookTests(TestCase):
             total_copies=10,
             available_copies=10
         )
-        self.client = Client()  # Le client de test HTTP
 
     # Test de la liste des livres
     def test_book_list_view(self):
@@ -64,9 +69,13 @@ class BookTests(TestCase):
 
 class AuthorTests(TestCase):
     def setUp(self):
+        # Crée un utilisateur pour les tests
+        self.client = Client()
+        self.user = User.objects.create_user(username='testuser', password='testpassword')
+        self.client.login(username='testuser', password='testpassword')
+
         # Crée un auteur pour les tests
         self.author = Author.objects.create(first_name="Jane", last_name="Smith")
-        self.client = Client()
 
     # Test de la liste des auteurs
     def test_author_list_view(self):
@@ -82,3 +91,22 @@ class AuthorTests(TestCase):
         })
         self.assertEqual(response.status_code, 302)
         self.assertEqual(Author.objects.count(), 2)
+
+class LoginRequiredTests(TestCase):
+    def setUp(self):
+        # Crée un client de test et un utilisateur
+        self.client = Client()
+        self.user = User.objects.create_user(username='testuser', password='testpassword')
+
+    def test_login_required(self):
+        # Accéder à la vue des livres sans être connecté
+        response = self.client.get(reverse('book_list'))
+        # Vérifiez que l'utilisateur est redirigé vers la page de connexion
+        self.assertRedirects(response, f"{reverse('login')}?next={reverse('book_list')}")
+
+        # Connexion de l'utilisateur
+        self.client.login(username='testuser', password='testpassword')
+
+        # Tester l'accès à la vue des livres après connexion
+        response = self.client.get(reverse('book_list'))
+        self.assertEqual(response.status_code, 200)
