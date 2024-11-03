@@ -1,0 +1,11 @@
+<h1>{{ book.title }}</h1>
+<p>{{ book.description }}</p>
+<p>ISBN: {{ book.isbn }}</p>
+<p>Auteur: {{ book.author }}</p>
+<p>Copies disponibles: {{ book.available_copies }} sur {{ book.total_copies }}</p>
+<a href="{% url 'update_book' book.pk %}">Modifier</a>
+<form action="{% url 'delete_book' book.pk %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Supprimer</button>
+</form>
+<a href="{% url 'book_list' %}">Retour à la liste</a>
