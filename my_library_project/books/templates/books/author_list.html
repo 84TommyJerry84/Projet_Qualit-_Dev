@@ -1,5 +1,11 @@
-<ul class="nav-links">
-    <li><a href="{% url 'book_list' %}">Livres</a></li>
-    <li><a href="{% url 'author_list' %}">Auteurs</a></li>
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Liste des Auteurs</h2>
+  <ul>
+    {% for author in authors %}
+      <li>{{ author.first_name }} {{ author.last_name }}</li>
+    {% endfor %}
   </ul>
-  
+  <a href="{% url 'add_author' %}">Ajouter un nouvel auteur</a>
+{% endblock %}

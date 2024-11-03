@@ -1,9 +1,10 @@
+from pyexpat.errors import messages
 from django.shortcuts import render
 
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views.generic import ListView, DetailView
 from .models import Author, Book
-from .forms import BookForm
+from .forms import AuthorForm, BookForm
 
 # Liste des livres (Read)
 class BookListView(ListView):
@@ -52,3 +53,14 @@ class AuthorListView(ListView):
     model = Author
     template_name = 'books/author_list.html'  # Assurez-vous d'avoir un template nommé 'author_list.html'
     context_object_name = 'authors'
+
+def add_author(request):
+    if request.method == 'POST':
+        form = AuthorForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Auteur ajouté avec succès.')
+            return redirect('author_list')
+    else:
+        form = AuthorForm()
+    return render(request, 'books/add_author.html', {'form': form})

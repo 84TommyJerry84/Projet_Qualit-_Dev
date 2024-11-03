@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Ajouter un Auteur</h2>
+  <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Ajouter l'Auteur</button>
+  </form>
+  <p><a href="{% url 'author_list' %}">Retour à la liste des auteurs</a></p>
+{% endblock %}
