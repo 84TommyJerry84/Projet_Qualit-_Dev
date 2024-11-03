@@ -1,7 +1,13 @@
-<h1>Liste des livres</h1>
-<a href="{% url 'create_book' %}">Ajouter un nouveau livre</a>
-<ul>
-    {% for book in books %}
-        <li><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></li>
-    {% endfor %}
-</ul>
+{% extends "base.html" %}
+
+{% block content %}
+<div class="book-list-container">
+    <h1 class="book-list-title">Liste des livres</h1>
+    <a href="{% url 'create_book' %}" class="add-book-link">Ajouter un nouveau livre</a>
+    <ul class="book-list">
+        {% for book in books %}
+            <li class="book-item"><a href="{% url 'book_detail' book.pk %}" class="book-link">{{ book.title }}</a></li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
