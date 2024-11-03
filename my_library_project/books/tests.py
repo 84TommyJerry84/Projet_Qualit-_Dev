@@ -1,49 +1,84 @@
-from django.test import TestCase
+from django.test import TestCase, Client
+from django.urls import reverse
 from .models import Author, Book
 
-class AuthorModelTest(TestCase):
-
+# Pour la création de tests automatisés avec Django
+class BookTests(TestCase):
     def setUp(self):
-        # Crée un auteur pour les tests
+        # Crée un auteur et un livre pour les tests
         self.author = Author.objects.create(first_name="John", last_name="Doe")
-
-    def test_author_creation(self):
-        # Vérifie si l'auteur a bien été créé
-        self.assertEqual(self.author.first_name, "John")
-        self.assertEqual(self.author.last_name, "Doe")
-        self.assertEqual(str(self.author), "John Doe")  # Test du __str__ method
-
-class BookModelTest(TestCase):
-
-    def setUp(self):
-        # Crée un auteur pour le livre
-        self.author = Author.objects.create(first_name="Jane", last_name="Austen")
-        # Crée un livre pour les tests
         self.book = Book.objects.create(
-            title="Pride and Prejudice",
-            description="A classic novel",
+            title="Test Book",
+            description="A test description.",
             isbn="1234567890123",
             author=self.author,
-            total_copies=5,
-            available_copies=5
+            total_copies=10,
+            available_copies=10
         )
+        self.client = Client()  # Le client de test HTTP
 
-    def test_book_creation(self):
-        # Vérifie si le livre a bien été créé
-        self.assertEqual(self.book.title, "Pride and Prejudice")
-        self.assertEqual(self.book.description, "A classic novel")
-        self.assertEqual(self.book.isbn, "1234567890123")
-        self.assertEqual(self.book.author, self.author)
-        self.assertEqual(self.book.total_copies, 5)
-        self.assertEqual(self.book.available_copies, 5)
-        self.assertEqual(str(self.book), "Pride and Prejudice")  # Test du __str__ method
+    # Test de la liste des livres
+    def test_book_list_view(self):
+        response = self.client.get(reverse('book_list'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.book.title)
 
-    def test_book_isbn_uniqueness(self):
-        # Vérifie que le champ ISBN est unique
-        with self.assertRaises(Exception):
-            Book.objects.create(
-                title="Duplicate ISBN Book",
-                isbn="1234567890123",  # Le même ISBN
-                author=self.author
-            )
+    # Test de la vue de détail d'un livre
+    def test_book_detail_view(self):
+        response = self.client.get(reverse('book_detail', args=[self.book.pk]))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.book.title)
 
+    # Test de la création d'un nouveau livre
+    def test_create_book_view(self):
+        response = self.client.post(reverse('create_book'), {
+            'title': 'New Book',
+            'description': 'Description for new book',
+            'isbn': '9876543210123',
+            'author': self.author.pk,
+            'total_copies': 5,
+            'available_copies': 5
+        })
+        self.assertEqual(response.status_code, 302)  # Redirection après ajout
+        self.assertEqual(Book.objects.count(), 2)  # Il y a maintenant deux livres
+
+    # Test de la mise à jour d'un livre
+    def test_update_book_view(self):
+        response = self.client.post(reverse('update_book', args=[self.book.pk]), {
+            'title': 'Updated Book Title',
+            'description': self.book.description,
+            'isbn': self.book.isbn,
+            'author': self.author.pk,
+            'total_copies': self.book.total_copies,
+            'available_copies': self.book.available_copies
+        })
+        self.assertEqual(response.status_code, 302)
+        self.book.refresh_from_db()
+        self.assertEqual(self.book.title, 'Updated Book Title')
+
+    # Test de la suppression d'un livre
+    def test_delete_book_view(self):
+        response = self.client.post(reverse('delete_book', args=[self.book.pk]))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Book.objects.count(), 0)
+
+class AuthorTests(TestCase):
+    def setUp(self):
+        # Crée un auteur pour les tests
+        self.author = Author.objects.create(first_name="Jane", last_name="Smith")
+        self.client = Client()
+
+    # Test de la liste des auteurs
+    def test_author_list_view(self):
+        response = self.client.get(reverse('author_list'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.author.first_name)
+
+    # Test de l'ajout d'un nouvel auteur
+    def test_add_author_view(self):
+        response = self.client.post(reverse('add_author'), {
+            'first_name': 'New',
+            'last_name': 'Author'
+        })
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Author.objects.count(), 2)
