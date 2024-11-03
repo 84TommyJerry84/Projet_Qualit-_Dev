@@ -1,11 +1,20 @@
-<h1>{{ book.title }}</h1>
-<p>{{ book.description }}</p>
-<p>ISBN: {{ book.isbn }}</p>
-<p>Auteur: {{ book.author }}</p>
-<p>Copies disponibles: {{ book.available_copies }} sur {{ book.total_copies }}</p>
-<a href="{% url 'update_book' book.pk %}">Modifier</a>
-<form action="{% url 'delete_book' book.pk %}" method="post">
-    {% csrf_token %}
-    <button type="submit">Supprimer</button>
-</form>
-<a href="{% url 'book_list' %}">Retour à la liste</a>
+{% extends "base.html" %}
+
+{% block content %}
+<div class="book-detail-container">
+    <h1 class="book-title">{{ book.title }}</h1>
+    <p class="book-description">{{ book.description }}</p>
+    <p class="book-info"><strong>ISBN :</strong> {{ book.isbn }}</p>
+    <p class="book-info"><strong>Auteur :</strong> {{ book.author }}</p>
+    <p class="book-info"><strong>Copies disponibles :</strong> {{ book.available_copies }} sur {{ book.total_copies }}</p>
+
+    <div class="book-actions">
+        <a href="{% url 'update_book' book.pk %}" class="edit-button">Modifier</a>
+        <form action="{% url 'delete_book' book.pk %}" method="post" class="delete-form">
+            {% csrf_token %}
+            <button type="submit" class="delete-button">Supprimer</button>
+        </form>
+    </div>
+    <a href="{% url 'book_list' %}" class="back-link">Retour à la liste</a>
+</div>
+{% endblock %}

@@ -248,3 +248,260 @@ footer p {
 .register-button:hover {
   background-color: #45A049; /* couleur plus foncée au survol */
 }
+
+/* Conteneur pour le formulaire d'ajout d'auteur */
+.author-container {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  text-align: center;
+}
+
+/* Style du titre de la page */
+.author-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Style du formulaire */
+.author-form p {
+  margin-bottom: 15px;
+}
+
+/* Bouton d'ajout d'auteur */
+.author-button {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #4CAF50; /* couleur de base verte */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.author-button:hover {
+  background-color: #45A049; /* couleur plus foncée au survol */
+}
+
+/* Lien pour revenir à la liste des auteurs */
+.back-link {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #666;
+}
+
+.back-link a {
+  color: #4CAF50;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-link a:hover {
+  text-decoration: underline;
+}
+
+/* Conteneur de la liste des auteurs */
+.author-list-container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  text-align: center;
+}
+
+/* Titre de la liste */
+.author-list-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Liste des auteurs */
+.author-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.author-item {
+  font-size: 18px;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.author-item:last-child {
+  border-bottom: none; /* Supprime la bordure pour le dernier élément */
+}
+
+/* Lien pour ajouter un nouvel auteur */
+.add-author-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 15px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #4CAF50;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.add-author-link:hover {
+  background-color: #45A049; /* Couleur plus foncée au survol */
+}
+
+/* Conteneur pour les détails du livre */
+.book-detail-container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+}
+
+/* Titre du livre */
+.book-title {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #333;
+  text-align: center;
+}
+
+/* Description et infos du livre */
+.book-description {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+.book-info {
+  font-size: 16px;
+  color: #444;
+  margin: 5px 0;
+}
+
+/* Actions pour le livre */
+.book-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+/* Bouton Modifier */
+.edit-button {
+  display: inline-block;
+  padding: 10px 15px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #4CAF50; /* Vert pour le bouton Modifier */
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.edit-button:hover {
+  background-color: #45A049;
+}
+
+/* Bouton Supprimer */
+.delete-form {
+  display: inline-block;
+}
+
+.delete-button {
+  padding: 10px 15px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #f44336; /* Rouge pour le bouton Supprimer */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.delete-button:hover {
+  background-color: #d32f2f;
+}
+
+/* Lien pour revenir à la liste */
+.back-link {
+  display: block;
+  margin-top: 30px;
+  text-align: center;
+  font-size: 16px;
+  color: #4CAF50;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Conteneur pour le formulaire d'ajout/mise à jour de livre */
+.book-form-container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  text-align: center;
+}
+
+/* Titre de la page */
+.book-form-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Style du formulaire */
+.book-form p {
+  margin-bottom: 15px;
+}
+
+/* Bouton Sauvegarder */
+.save-button {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #4CAF50; /* Vert pour le bouton Sauvegarder */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.save-button:hover {
+  background-color: #45A049;
+}
+
+/* Lien pour revenir à la liste des livres */
+.back-link {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #666;
+}
+
+.back-link a {
+  color: #4CAF50;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-link a:hover {
+  text-decoration: underline;
+}
+
