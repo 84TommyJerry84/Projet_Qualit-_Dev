@@ -41,7 +41,7 @@ INSTALLED_APPS = [
     'books',
     'borrow',
     'users',
-    'pages'
+    'pages',
 ]
 
 MIDDLEWARE = [
@@ -106,7 +106,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-AUTH_USER_MODEL = 'users.User'
+
 
 
 

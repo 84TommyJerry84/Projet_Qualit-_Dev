@@ -23,3 +23,5 @@ urlpatterns = [
     path('index/', views.home, name='home'),  # URL racine pour la page d'accueil
 ]
 
+ 
+
