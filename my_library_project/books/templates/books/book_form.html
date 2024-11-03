@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Ajouter ou Mettre à Jour un Livre</h2>
+  <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Sauvegarder</button>
+  </form>
+  <p><a href="{% url 'book_list' %}">Retour à la liste des livres</a></p>
+{% endblock %}

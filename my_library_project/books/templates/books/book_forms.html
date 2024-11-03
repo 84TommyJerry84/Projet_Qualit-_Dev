@@ -1,7 +1,0 @@
-<h1>{% if form.instance.pk %}Modifier le livre{% else %}Ajouter un nouveau livre{% endif %}</h1>
-<form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Enregistrer</button>
-</form>
-<a href="{% url 'book_list' %}">Annuler</a>
