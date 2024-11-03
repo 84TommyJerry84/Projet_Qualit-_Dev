@@ -7,4 +7,5 @@ urlpatterns = [
     path('new/', views.create_book, name='create_book'),
     path('<int:pk>/edit/', views.update_book, name='update_book'),
     path('<int:pk>/delete/', views.delete_book, name='delete_book'),
+    path('authors/', views.AuthorListView.as_view(), name='author_list'),
 ]

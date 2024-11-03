@@ -14,15 +14,18 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+# my_library_project/my_library_project/urls.py
 from django.contrib import admin
-from django.urls import include, path
-from my_library_project import views  # Import de la vue 'home'
+from django.urls import path, include
+from django.views.generic import TemplateView
 
 urlpatterns = [
-    path('admin/', admin.site.urls),  # URL pour l'administration
+    path('admin/', admin.site.urls),
     path('books/', include('books.urls')),
-    path('', views.home, name='home'),  # URL racine pour la page d'accueil
+    path('users/', include('users.urls')),
+    path('', TemplateView.as_view(template_name='index.html'), name='index'),  # URL pour la page d'accueil
 ]
+
 
  
 
