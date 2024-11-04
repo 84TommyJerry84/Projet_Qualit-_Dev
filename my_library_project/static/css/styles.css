@@ -13,8 +13,8 @@
 
 /* Styles de la navigation */
 header {
-  background-color: #333;
-  padding: 15px 0;
+  background-color: #f9f9f9;
+  padding: 0%;
 }
 
 nav {
@@ -40,13 +40,18 @@ nav {
   }
 
   .nav-links a {
-    color: #fff;
+    color: #333;
     text-decoration: none;
     font-weight: bold;
   }
 
+  .nav-links a:hover {
+    color: #8e44ad;
+  }
+
+
   .nav-btn a {
-    background-color: #f90;
+    background-color: #8e44ad;
     color: #fff;
     padding: 10px 20px;
     text-decoration: none;
@@ -55,7 +60,7 @@ nav {
 
   .nav-btn a:hover {
     background-color: #fff;
-    color: #f90;
+    color: #8e44ad;
   }
 
   /* Styles de la bannière */
@@ -82,7 +87,7 @@ nav {
   }
 
   .banner-content .btn {
-    background-color: #f90;
+    background-color: #8e44ad;
     padding: 10px 30px;
     color: #fff;
     text-decoration: none;
@@ -91,7 +96,7 @@ nav {
 
   .banner-content .btn:hover {
     background-color: #fff;
-    color: #f90;
+    color: #8e44ad;
   }
 
   /* Section Présentation */
@@ -102,6 +107,7 @@ nav {
   }
 
   .about h2 {
+    color: #8e44ad;
     font-size: 2.5rem;
     margin-bottom: 20px;
   }
@@ -141,7 +147,7 @@ nav {
 
 /* Pied de page */
 footer {
-  background-color: #333;
+  background-color: #8e44ad;
   color: #fff;
   text-align: center;
   padding: 15px 0;

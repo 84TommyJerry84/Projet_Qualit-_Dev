@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}BU en Ligne{% endblock %}</title>
+    <link rel="icon" href="/static/img/logo.png">
     <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
   </head>
   <body>
@@ -12,8 +13,9 @@
     <header>
       <nav>
         <div class="logo">
-          <h1>BU en Ligne</h1>
+          <img src="/static/img/data.png" alt="logo" style="height: 70px; width: auto;">
         </div>
+
         <ul class="nav-links">
           <li><a href="{% url 'index' %}">Accueil</a></li>
           <li><a href="{% url 'book_list' %}">Livres</a></li>

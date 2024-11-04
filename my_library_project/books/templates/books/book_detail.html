@@ -7,6 +7,10 @@
     <p class="book-info"><strong>ISBN :</strong> {{ book.isbn }}</p>
     <p class="book-info"><strong>Auteur :</strong> {{ book.author }}</p>
     <p class="book-info"><strong>Copies disponibles :</strong> {{ book.available_copies }} sur {{ book.total_copies }}</p>
+    <div class="book-image">
+        <img src="/my_library_project/static/img/data.png" alt="image" class="book-image">
+    </div>
+  
 
     <div class="book-actions">
         <a href="{% url 'update_book' book.pk %}" class="edit-button">Modifier</a>

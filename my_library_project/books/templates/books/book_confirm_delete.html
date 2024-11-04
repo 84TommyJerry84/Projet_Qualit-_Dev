@@ -1,3 +1,6 @@
+{% extends "base.html" %}
+
+{% block content %}
 <h1>Supprimer {{ book.title }}</h1>
 <p>Êtes-vous sûr de vouloir supprimer ce livre ?</p>
 <form method="post">
@@ -5,3 +8,4 @@
     <button type="submit">Oui, supprimer</button>
 </form>
 <a href="{% url 'book_list' %}">Annuler</a>
+{% endblock %}

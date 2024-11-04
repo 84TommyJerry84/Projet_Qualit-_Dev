@@ -41,7 +41,7 @@ class Book(models.Model):
     author = models.ForeignKey(Author, on_delete=models.SET_NULL, null=True)
     total_copies = models.PositiveIntegerField(default=1)
     available_copies = models.PositiveIntegerField(default=1)    
-    image = models.ImageField(upload_to='books/images/', null=True, blank=True)
+    image = models.ImageField(null=True, blank=True)
 
 
     def __str__(self):
