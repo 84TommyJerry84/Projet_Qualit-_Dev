@@ -14,7 +14,7 @@ variables:
 test:
   stage: test
   script:
-    - pip install -r requirements.txt
+    - pip install -r my_library_project/requirements.txt
     - python manage.py migrate
     - python manage.py test
   only:
