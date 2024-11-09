@@ -1,9 +1,11 @@
 from django.test import TestCase, Client
 from django.urls import reverse
 from .models import Author, Book
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model  # Utiliser get_user_model
 
-# Pour la création de tests automatisés avec Django
+# Récupérer le modèle d'utilisateur actuellement configuré
+User = get_user_model()
+
 class BookTests(TestCase):
     def setUp(self):
         # Crée un utilisateur pour les tests
