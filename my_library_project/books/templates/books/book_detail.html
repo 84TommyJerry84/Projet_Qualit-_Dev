@@ -1,31 +1,35 @@
-<!-- @format -->
-
-{% extends "base.html" %} {% block content %}
+{% extends "base.html" %}
+{% block content %}
 <div class="book-detail-container">
   <h1 class="book-title">{{ book.title }}</h1>
-  <p class="book-description">{{ book.description }}</p>
-  <p class="book-info"><strong>ISBN :</strong> {{ book.isbn }}</p>
-  <p class="book-info"><strong>Auteur :</strong> {{ book.image }}</p>
-  <p class="book-info">
-    <strong>Copies disponibles :</strong> {{ book.available_copies }} sur {{
-    book.total_copies }}
-  </p>
-  <div class="book-image">
-    <img src="../../../static/img/{{book.image}}" alt="logo " class="book-image" />
-    <!--c'etait le chemin qui n'était pas bonne-->
+  
+  <div class="book-content">
+    <!-- Image du livre -->
+    <div class="book-image">
+        <img src="../../../static/img/{{book.image}}" alt="logo " class="book-image" />
+    </div>
+    
+    <!-- Détails du livre -->
+    <div class="book-info-container">
+      <p class="book-description">{{ book.description }}</p>
+      <p class="book-info"><strong>ISBN :</strong> {{ book.isbn }}</p>
+      <p class="book-info"><strong>Auteur :</strong> {{ book.author }}</p>
+      <p class="book-info">
+        <strong>Copies disponibles :</strong> {{ book.available_copies }} sur {{ book.total_copies }}
+      </p>
+    </div>
   </div>
 
+  <!-- Actions du livre -->
   <div class="book-actions">
     <a href="{% url 'update_book' book.pk %}" class="edit-button">Modifier</a>
-    <form
-      action="{% url 'delete_book' book.pk %}"
-      method="post"
-      class="delete-form"
-    >
+    <form action="{% url 'delete_book' book.pk %}" method="post" class="delete-form">
       {% csrf_token %}
       <button type="submit" class="delete-button">Supprimer</button>
     </form>
   </div>
+  
+  <!-- Lien de retour -->
   <a href="{% url 'book_list' %}" class="back-link">Retour à la liste</a>
 </div>
 {% endblock %}
