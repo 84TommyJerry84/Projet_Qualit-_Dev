@@ -1,12 +1,15 @@
 # users/tests.py
-from django.test import TestCase
+from django.test import TestCase, Client
+from django.urls import reverse
 from django.contrib.auth import get_user_model
+
+User = get_user_model()
 
 class UserModelTest(TestCase):
 
     def setUp(self):
         # Création d'un utilisateur de test
-        self.user = get_user_model().objects.create_user(
+        self.user = User.objects.create_user(
             username='johndoe',
             first_name='John',
             last_name='Doe',
@@ -37,7 +40,7 @@ class UserModelTest(TestCase):
     def test_duplicate_username(self):
         """Test la création d'un utilisateur avec un nom d'utilisateur dupliqué."""
         with self.assertRaises(Exception):
-            get_user_model().objects.create_user(
+            User.objects.create_user(
                 username='johndoe',  # Ce nom d'utilisateur existe déjà
                 first_name='Jane',
                 last_name='Smith',
@@ -51,7 +54,7 @@ class UserModelTest(TestCase):
         user.first_name = 'Johnny'
         user.save()
 
-        updated_user = get_user_model().objects.get(username='johndoe')
+        updated_user = User.objects.get(username='johndoe')
         self.assertEqual(updated_user.first_name, 'Johnny')
 
     def test_user_password_change(self):
@@ -61,3 +64,66 @@ class UserModelTest(TestCase):
         user.save()
 
         self.assertTrue(user.check_password('newpassword456'))
+
+
+class UserLoginViewTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username='johndoe',
+            password='securepassword123'
+        )
+
+    def test_login_valid_user(self):
+        response = self.client.post(reverse('login'), {
+            'username': 'johndoe',
+            'password': 'securepassword123'
+        })
+        self.assertEqual(response.status_code, 302)
+
+    def test_login_invalid_user(self):
+        response = self.client.post(reverse('login'), {
+            'username': 'johndoe',
+            'password': 'wrongpassword'
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Please enter a correct username and password.')
+
+
+class UserLogoutViewTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username='johndoe',
+            password='securepassword123'
+        )
+        self.client.login(username='johndoe', password='securepassword123')
+
+    def test_logout_user(self):
+        response = self.client.post(reverse('logout'))
+        self.assertEqual(response.status_code, 302)
+
+
+class UserRegistrationViewTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+
+    def test_register_user_valid_data(self):
+        response = self.client.post(reverse('register'), {
+            'username': 'newuser',
+            'password1': 'securepassword123',
+            'password2': 'securepassword123',
+            'email': 'newuser@example.com'
+        })
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(User.objects.filter(username='newuser').exists())
+
+    def test_register_user_invalid_data(self):
+        response = self.client.post(reverse('register'), {
+            'username': 'newuser',
+            'password1': 'securepassword123',
+            'password2': 'differentpassword',
+            'email': 'newuser@example.com'
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "The two password fields didn’t match.")

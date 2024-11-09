@@ -112,3 +112,27 @@ class LoginRequiredTests(TestCase):
         # Tester l'accès à la vue des livres après connexion
         response = self.client.get(reverse('book_list'))
         self.assertEqual(response.status_code, 200)
+
+class AuthorModelTests(TestCase):
+    def setUp(self):
+        self.author = Author.objects.create(first_name="John", last_name="Doe")
+
+    def test_author_str(self):
+        # Test du retour de la méthode __str__ de Author
+        self.assertEqual(str(self.author), "John Doe")
+
+class BookModelTests(TestCase):
+    def setUp(self):
+        self.author = Author.objects.create(first_name="Jane", last_name="Smith")
+        self.book = Book.objects.create(
+            title="Test Book",
+            description="A test description.",
+            isbn="1234567890123",
+            author=self.author,
+            total_copies=10,
+            available_copies=10
+        )
+
+    def test_book_str(self):
+        # Test du retour de la méthode __str__ de Book
+        self.assertEqual(str(self.book), "Test Book")
