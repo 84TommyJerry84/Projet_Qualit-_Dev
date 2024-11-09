@@ -39,7 +39,7 @@ class Book(models.Model):
     description = models.TextField(blank=True, null=True)
     isbn = models.CharField(max_length=13, unique=True)
     author = models.ForeignKey(Author, on_delete=models.SET_NULL, null=True)
-    total_copies = models.PositiveIntegerField(default=1)
+    total_copies = models.PositiveIntegerField(default=200)
     available_copies = models.PositiveIntegerField(default=1)    
     image = models.ImageField(null=True, blank=True)
 
