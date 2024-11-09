@@ -1,4 +1,7 @@
-image: python:3.12.6
+image: docker:20.10.16
+
+services:
+  - docker:dind
 
 stages:
   - build
@@ -7,6 +10,7 @@ stages:
   - deploy
 
 variables:
+  DOCKER_HOST: tcp://docker:2375
   DJANGO_SETTINGS_MODULE: my_library_project.settings
   PYTHONUNBUFFERED: 1
 
@@ -21,6 +25,7 @@ build:
 # Étape de test
 test:
   stage: test
+  image: python:3.12.6
   script:
     - pip install -r my_library_project/requirements.txt
     - python my_library_project/manage.py migrate
