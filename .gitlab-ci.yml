@@ -1,16 +1,25 @@
 stages:
+  - build
   - test
   - sonar
-  - deploy
 
 variables:
   DJANGO_SETTINGS_MODULE: my_library_project.settings
   PYTHONUNBUFFERED: 1
 
+# Étape de build
+build:
+  stage: build
+  image: minkael/d-a-t-a:latest  # Utilisez l'image construite et poussée sur Docker Hub
+  script:
+    - echo "L'image minkael/d-a-t-a:latest est utilisée pour le build"
+  only:
+    - develop
+
 # Étape de test
 test:
   stage: test
-  image: minkael/d-a-t-a:latest  # Utilisez l'image construite
+  image: minkael/d-a-t-a:latest  # Utilisez la même image pour le test
   script:
     - python my_library_project/manage.py migrate
     - python my_library_project/manage.py test
@@ -29,16 +38,3 @@ sonar:
         -Dsonar.login=$SONAR_TOKEN
   only:
     - develop
-
-# Étape de déploiement
-deploy:
-  stage: deploy
-  environment:
-    name: production
-    url: https://your-deployment-url.com
-  image: minkael/d-a-t-a:latest  # Utilisez l'image construite
-  script:
-    - apt-get update && apt-get install -y rsync ssh
-    - rsync -avz --delete my_library_project/ user@your-server:/path/to/destination
-  only:
-    - main
