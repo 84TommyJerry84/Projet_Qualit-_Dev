@@ -5,13 +5,13 @@
   <h1 class="book-title">{{ book.title }}</h1>
   <p class="book-description">{{ book.description }}</p>
   <p class="book-info"><strong>ISBN :</strong> {{ book.isbn }}</p>
-  <p class="book-info"><strong>Auteur :</strong> {{ book.author }}</p>
+  <p class="book-info"><strong>Auteur :</strong> {{ book.image }}</p>
   <p class="book-info">
     <strong>Copies disponibles :</strong> {{ book.available_copies }} sur {{
     book.total_copies }}
   </p>
   <div class="book-image">
-    <img src="../../../static/img/data.png" alt="logo " class="book-image" />
+    <img src="../../../static/img/{{book.image}}" alt="logo " class="book-image" />
     <!--c'etait le chemin qui n'était pas bonne-->
   </div>
 

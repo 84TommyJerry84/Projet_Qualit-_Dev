@@ -1,4 +1,6 @@
 from django.db import models
+import os
+from django.conf import settings
 
 class Author(models.Model):
     """
@@ -35,6 +37,8 @@ class Book(models.Model):
         available_copies (int): Nombre de copies actuellement disponibles à l'emprunt.
         image_url (str): URL ou chemin de l'image de couverture du livre (optionnel).
     """
+
+  
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True, null=True)
     isbn = models.CharField(max_length=13, unique=True)
