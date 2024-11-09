@@ -12,12 +12,14 @@ build:
   stage: build
   image: minkael/d-a-t-a:latest  # Utilisez l'image déjà construite
   script:
+- apt-get update && apt-get install -y curl  # Installer curl
     - echo "L'image minkael/d-a-t-a:latest est utilisée pour le build"
     - echo "Lancer l'application Django pour vérifier le build"
     - python my_library_project/manage.py migrate  # Appliquer les migrations (si nécessaire pour lancer le code)
     - python my_library_project/manage.py runserver 0.0.0.0:8000 &  # Lancer l'application Django en arrière-plan
     - sleep 10  # Attendre quelques secondes pour que le serveur démarre
     - curl -f http://localhost:8000 || echo "Le serveur n'a pas pu démarrer"  # Tester l'accès à l'application
+  
   only:
     - develop
 
