@@ -21,6 +21,7 @@ build:
     - docker build -f my_library_project/Dockerfile.dev -t my_library_project:latest .
   only:
     - develop
+  privileged: true  # Active le mode privilégié pour Docker-in-Docker
 
 # Étape de test
 test:
