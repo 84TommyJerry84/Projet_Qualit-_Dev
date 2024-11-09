@@ -1,14 +1,22 @@
 image: python:3.12.6
 
 stages:
-  - test
   - build
+  - test
   - sonar
   - deploy
 
 variables:
   DJANGO_SETTINGS_MODULE: my_library_project.settings
   PYTHONUNBUFFERED: 1
+
+# Étape de build
+build:
+  stage: build
+  script:
+    - docker build -f my_library_project/Dockerfile.dev -t my_library_project:latest .
+  only:
+    - develop
 
 # Étape de test
 test:
@@ -17,14 +25,6 @@ test:
     - pip install -r my_library_project/requirements.txt
     - python my_library_project/manage.py migrate
     - python my_library_project/manage.py test
-  only:
-    - develop
-
-# Étape de build
-build:
-  stage: build
-  script:
-    - docker build -f Dockerfile.dev -t my_library_project:latest .
   only:
     - develop
 
@@ -49,6 +49,6 @@ deploy:
     url: https://your-deployment-url.com
   script:
     - apt-get update && apt-get install -y rsync ssh
-    - rsync -avz --delete /path/to/your/project user@your-server:/path/to/destination
+    - rsync -avz --delete my_library_project/ user@your-server:/path/to/destination
   only:
     - main
