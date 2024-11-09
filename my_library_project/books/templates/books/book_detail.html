@@ -1,24 +1,30 @@
-{% extends "base.html" %}
+<!-- @format -->
 
-{% block content %}
+{% extends "base.html" %} {% block content %}
 <div class="book-detail-container">
-    <h1 class="book-title">{{ book.title }}</h1>
-    <p class="book-description">{{ book.description }}</p>
-    <p class="book-info"><strong>ISBN :</strong> {{ book.isbn }}</p>
-    <p class="book-info"><strong>Auteur :</strong> {{ book.author }}</p>
-    <p class="book-info"><strong>Copies disponibles :</strong> {{ book.available_copies }} sur {{ book.total_copies }}</p>
-    <div class="book-image">
-        <img src="/my_library_project/static/img/data.png" alt="image" class="book-image">
-    </div>
-  
+  <h1 class="book-title">{{ book.title }}</h1>
+  <p class="book-description">{{ book.description }}</p>
+  <p class="book-info"><strong>ISBN :</strong> {{ book.isbn }}</p>
+  <p class="book-info"><strong>Auteur :</strong> {{ book.author }}</p>
+  <p class="book-info">
+    <strong>Copies disponibles :</strong> {{ book.available_copies }} sur {{
+    book.total_copies }}
+  </p>
+  <div class="book-image">
+    <img src="../../../static/img/data.png" alt="logo " class="book-image" />
+  </div>
 
-    <div class="book-actions">
-        <a href="{% url 'update_book' book.pk %}" class="edit-button">Modifier</a>
-        <form action="{% url 'delete_book' book.pk %}" method="post" class="delete-form">
-            {% csrf_token %}
-            <button type="submit" class="delete-button">Supprimer</button>
-        </form>
-    </div>
-    <a href="{% url 'book_list' %}" class="back-link">Retour à la liste</a>
+  <div class="book-actions">
+    <a href="{% url 'update_book' book.pk %}" class="edit-button">Modifier</a>
+    <form
+      action="{% url 'delete_book' book.pk %}"
+      method="post"
+      class="delete-form"
+    >
+      {% csrf_token %}
+      <button type="submit" class="delete-button">Supprimer</button>
+    </form>
+  </div>
+  <a href="{% url 'book_list' %}" class="back-link">Retour à la liste</a>
 </div>
 {% endblock %}

@@ -23,7 +23,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('books/', include('books.urls')),
     path('users/', include('users.urls')),
-    path('', TemplateView.as_view(template_name='index.html'), name='index'),  # URL pour la page d'accueil
+    path('', TemplateView.as_view(template_name='index.html'),
+         name='index'),  # URL pour la page d'accueil
 ]
 
 
