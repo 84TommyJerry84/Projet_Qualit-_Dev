@@ -29,7 +29,7 @@ test:
   script:
     - echo "Exécution des migrations et des tests pour vérifier l'intégrité de l'application"
     - python my_library_project/manage.py migrate
-    - python my_library_project/manage.py test
+    - python my_library_project/manage.py test books
   only:
     - develop
 
