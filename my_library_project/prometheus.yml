@@ -1,0 +1,14 @@
+# @format
+# prometheus.yml
+
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "d-a-t-a_ra0508_2024-2025"
+    static_configs:
+      - targets: ["web:8000"]
+
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

@@ -1,0 +1,57 @@
+<!-- @format -->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}BU en Ligne{% endblock %}</title>
+    <link rel="icon" href="../static/img/logo.png" />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header>
+      <nav>
+        <div class="logo">
+          <img
+            src="../../../static/img/data.png"
+            alt="logo"
+            style="height: 70px; width: auto"
+          />
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="{% url 'index' %}">Accueil</a></li>
+          <li><a href="{% url 'book_list' %}">Livres</a></li>
+          <li><a href="{% url 'author_list' %}">Auteurs</a></li>
+          <li><a href="#">Mon Compte</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="nav-btn">
+          {% if user.is_authenticated %}
+          <a href="{% url 'logout' %}" class="btn">Déconnexion</a>
+          {% else %}
+          <a href="{% url 'login' %}" class="btn">Se Connecter</a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+
+    <!-- Contenu spécifique de chaque page -->
+    <main>
+      {% block content %}
+      <!-- Ce contenu sera défini dans les pages spécifiques -->
+      {% endblock %}
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+      <p>&copy; 2024 BU en Ligne - Tous droits réservés</p>
+    </footer>
+
+    <!-- Inclure le script JS -->
+    <script src="{% static 'js/script.js' %}"></script>
+  </body>
+</html>

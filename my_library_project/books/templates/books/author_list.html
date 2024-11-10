@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="author-list-container">
+    <h2 class="author-list-title">Liste des Auteurs</h2>
+    <ul class="author-list">
+        {% for author in authors %}
+            <li class="author-item">{{ author.first_name }} {{ author.last_name }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'add_author' %}" class="add-author-link">Ajouter un nouvel auteur</a>
+</div>
+{% endblock %}

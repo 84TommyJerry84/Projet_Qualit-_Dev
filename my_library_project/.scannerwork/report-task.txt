@@ -1,0 +1,6 @@
+projectKey=my_library_project
+serverUrl=http://localhost:9000
+serverVersion=10.7.0.96327
+dashboardUrl=http://localhost:9000/dashboard?id=my_library_project
+ceTaskId=b0a7cf91-f36d-410c-a996-e3e361a9a7cc
+ceTaskUrl=http://localhost:9000/api/ce/task?id=b0a7cf91-f36d-410c-a996-e3e361a9a7cc

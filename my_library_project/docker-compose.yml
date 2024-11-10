@@ -1,0 +1,48 @@
+# @format
+
+version: "3.8"
+
+services:
+  web:
+    build:
+      context: . # Chemin vers le répertoire où se trouve Dockerfile.dev
+      dockerfile: Dockerfile.dev # Spécifie Dockerfile.dev pour le build
+    container_name: django_app
+    ports:
+      - "8000:8000" # Expose le port 8000 pour l'accès à Django
+    depends_on:
+      - prometheus # Lancer Prometheus avant de démarrer Django
+    networks:
+      - monitoring
+
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml # Monte le fichier de configuration
+    ports:
+      - "9090:9090" # Expose le port 9090 pour accéder à l'interface Prometheus
+    networks:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    ports:
+      - "3000:3000" # Expose le port 3000 pour accéder à l'interface Grafana
+    depends_on:
+      - prometheus # Lancer Prometheus avant Grafana
+    networks:
+      - monitoring
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_PASSWORD=Senegal2024@ # Définissez un mot de passe admin pour Grafana
+    volumes:
+      - grafana_data:/var/lib/grafana # Volume pour persister les données de Grafana
+
+networks:
+  monitoring:
+    driver: bridge
+
+volumes:
+  grafana_data:

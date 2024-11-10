@@ -1,22 +1,51 @@
 stages:
-    - sonarqube-check
+  - build
+  - test
+  - sonar
 
-sonarqube-check:
-  stage: sonarqube-check
-  image: 
-    name: sonarsource/sonar-scanner-cli:5.0
-    entrypoint: [""]
-  variables:
-    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
-    GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
-  cache:
-    key: "${CI_JOB_NAME}"
-    paths:
-      - .sonar/cache
-  script: 
-    - sonar-scanner
-  allow_failure: true
+variables:
+  DJANGO_SETTINGS_MODULE: my_library_project.settings
+  PYTHONUNBUFFERED: 1
+  SONAR_HOST_URL: "http://localhost:9000"  # Assurez-vous que cette URL est correcte
+  SONAR_TOKEN: "${SONAR_TOKEN}"  # Variable d'environnement SonarQube pour le token d'accès
+
+# Étape de build
+build:
+  stage: build
+  image: minkael/d-a-t-a:latest  # Utilisez l'image déjà construite
+  script:
+    - apt-get update && apt-get install -y curl  # Installer curl
+    - echo "L'image minkael/d-a-t-a:latest est utilisée pour le build"
+    - echo "Lancer l'application Django pour vérifier le build"
+    - python my_library_project/manage.py migrate  # Appliquer les migrations (si nécessaire pour lancer le code)
+    - python my_library_project/manage.py runserver 0.0.0.0:8000 &  # Lancer l'application Django en arrière-plan
+    - sleep 10  # Attendre quelques secondes pour que le serveur démarre
+    - curl -f http://localhost:8000 || echo "Le serveur n'a pas pu démarrer"  # Tester l'accès à l'application
   only:
-    - merge_requests
-    - master
-    - main
+    - develop
+
+# Étape de test
+test:
+  stage: test
+  image: minkael/d-a-t-a:latest  # Utilisez la même image pour le test
+  script:
+    - echo "Exécution des migrations et des tests pour vérifier l'intégrité de l'application"
+    - python my_library_project/manage.py migrate
+    - python my_library_project/manage.py test books borrow users  # Exécuter les tests pour plusieurs applications
+  only:
+    - develop
+
+# Étape SonarQube
+sonar:
+  stage: sonar
+  image: sonarsource/sonar-scanner-cli:latest
+  script:
+    - echo "Lancer l'analyse SonarQube pour la qualité du code"
+    - sonar-scanner \
+        -Dsonar.projectKey=my_library_project \
+        -Dsonar.sources=. \
+        -Dsonar.host.url=$SONAR_HOST_URL \
+        -Dsonar.login=$SONAR_TOKEN \
+        -Dsonar.python.coverage.reportPaths=coverage.xml  # Ajoute le chemin du rapport de couverture (si tu utilises un)
+  only:
+    - develop

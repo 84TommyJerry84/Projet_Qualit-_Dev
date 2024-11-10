@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="register-container">
+    <h2 class="register-title">Inscription</h2>
+    <form method="post" class="register-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="register-button">S'inscrire</button>
+    </form>
+</div>
+{% endblock %}
