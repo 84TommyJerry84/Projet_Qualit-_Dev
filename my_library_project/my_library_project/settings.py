@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'borrow',
     'users',
     'pages',
+    'metrics',
 ]
 
 MIDDLEWARE = [

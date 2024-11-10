@@ -3,3 +3,4 @@ Pillow==10.0.0
 pytest==7.4.0  # Exemple, ajuste selon la version stable actuelle
 pytest-django==4.5.2
 coverage==7.6.4
+prometheus_client==0.21.0
