@@ -39,6 +39,7 @@ sonar:
   image: sonarsource/sonar-scanner-cli:latest
   script:
     - echo "Lancer l'analyse SonarQube pour la qualité du code"
-    - sonar-scanner -Dsonar.projectKey=my_library_project -Dsonar.sources=. -Dsonar.host.url=https://your-sonarqube-url -Dsonar.login=$SONAR_TOKEN
+    - sonar-scanner -Dsonar.projectKey=my_library_project -Dsonar.sources=. -Dsonar.host.url=http://localhost:9000 -Dsonar.login=$SONAR_TOKEN
   only:
     - develop
+
