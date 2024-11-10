@@ -35,10 +35,19 @@ services:
     networks:
       - monitoring
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin
       - GF_SECURITY_ADMIN_PASSWORD=Senegal2024@ # Définissez un mot de passe admin pour Grafana
     volumes:
       - grafana_data:/var/lib/grafana # Volume pour persister les données de Grafana
+
+  sonarqube:
+    image: sonarqube
+    container_name: sonarqube
+    ports:
+      - "9000:9000" # Expose le port 9000 pour accéder à l'interface SonarQube
+    networks:
+      - monitoring
+    environment:
+      - SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true # Désactive les vérifications Elasticsearch (optionnel)
 
 networks:
   monitoring:
