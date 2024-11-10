@@ -6,6 +6,8 @@ stages:
 variables:
   DJANGO_SETTINGS_MODULE: my_library_project.settings
   PYTHONUNBUFFERED: 1
+  SONAR_HOST_URL: "http://localhost:9000"  # Assurez-vous que cette URL est correcte
+  SONAR_TOKEN: "${SONAR_TOKEN}"  # Variable d'environnement SonarQube pour le token d'accès
 
 # Étape de build
 build:
@@ -39,10 +41,6 @@ sonar:
   image: sonarsource/sonar-scanner-cli:latest
   script:
     - echo "Lancer l'analyse SonarQube pour la qualité du code"
-    - sonar-scanner \
-        -Dsonar.projectKey=my_library_project \
-        -Dsonar.sources=. \
-        -Dsonar.host.url=https://your-sonarqube-url \
-        -Dsonar.login=$SONAR_TOKEN
+    - sonar-scanner -Dsonar.projectKey=sami_d-a-t-a_ra0508_2024-2025_00e00607-068c-48e5-8256-89a476fa149d -Dsonar.sources=. -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN -Dsonar.python.coverage.reportPaths=d-a-t-a_ra0508_2024-2025/coverage.xml
   only:
     - develop
