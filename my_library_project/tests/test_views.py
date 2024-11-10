@@ -22,11 +22,13 @@ class BookViewTests(TestCase):
         self.assertRedirects(response, f"{reverse('login')}?next={reverse('book_list')}")
 
 class NotFoundTests(TestCase):
+
     def setUp(self):
-        self.client = Client()
+        # Créer un utilisateur de test et le connecter
+        self.user = User.objects.create_user(username='testuser', password='testpassword')
+        self.client.login(username='testuser', password='testpassword')
 
     def test_book_detail_not_found(self):
         # Tester l'accès à un livre qui n'existe pas
-        response = self.client.get(reverse('book_detail', args=[9999]))
+        response = self.client.get(reverse('book_detail', args=[9999]), follow=False)
         self.assertEqual(response.status_code, 404)
-

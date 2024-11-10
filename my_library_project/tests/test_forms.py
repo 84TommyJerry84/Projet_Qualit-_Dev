@@ -29,4 +29,6 @@ class BookFormTests(TestCase):
             'available_copies': 10
         }
         form = BookForm(data=form_data)
+
         self.assertFalse(form.is_valid())
+        self.assertIn('isbn', form.errors) 
