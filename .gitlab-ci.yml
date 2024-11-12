@@ -55,12 +55,7 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - sonar-scanner \
-        -Dsonar.projectKey=my_library_project \
-        -Dsonar.sources=. \
-        -Dsonar.host.url=$SONAR_HOST_URL \
-        -Dsonar.login=$SONAR_TOKEN \
-        -Dsonar.python.coverage.reportPaths=coverage.xml  # Fournir le chemin du rapport de couverture
+    - sonar-scanner -Dsonar.projectKey=my_library_project -Dsonar.sources=. -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN -Dsonar.python.coverage.reportPaths=coverage.xml
   only:
     - merge_requests
     - master
