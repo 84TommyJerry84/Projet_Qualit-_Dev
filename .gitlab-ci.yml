@@ -29,7 +29,7 @@ test:
   stage: test
   image: minkael/d-a-t-a:latest
   script:
-    - echo "Exécution des migrations et des tests pour vérifier l'intégrité de l'application avec coverage"
+    - echo "Exécution des migrations et des tests avec coverage pour mesurer la couverture de code"
     - python my_library_project/manage.py migrate
     - pip install coverage  # Installer coverage
     - coverage run --source='.' my_library_project/manage.py test books borrow users  # Exécuter les tests avec coverage
@@ -38,10 +38,8 @@ test:
     - develop
   artifacts:
     paths:
-      - coverage.xml  # Conserve le rapport de couverture comme artefact
+      - coverage.xml  # Conserver le rapport de couverture comme artefact
 
-
-# Étape SonarQube Check
 # Étape SonarQube Check
 sonarqube-check:
   stage: sonarqube-check
@@ -67,3 +65,23 @@ sonarqube-check:
     - master
     - main
     - develop
+
+# Étape SonarQube Vulnerability Report
+sonarqube-vulnerability-report:
+  stage: sonarqube-vulnerability-report
+  image: ubuntu:focal  # Spécifie l'image que tu utilises
+  script:
+    - apt-get update && apt-get install -y curl  # Installe curl
+    - 'curl -u "${SONAR_TOKEN}:" "${SONAR_HOST_URL}/api/issues/gitlab_sast_export?projectKey=my_library_project&branch=${CI_COMMIT_BRANCH}&pullRequest=${CI_MERGE_REQUEST_IID}" -o gl-sast-sonar-report.json'
+  allow_failure: true
+  only:
+    - merge_requests
+    - master
+    - main
+    - develop
+  artifacts:
+    expire_in: 1 day
+    reports:
+      sast: gl-sast-sonar-report.json
+  dependencies:
+    - sonarqube-check
