@@ -24,16 +24,24 @@ build:
   only:
     - develop
 
-# Étape de test
+# Étape de test avec couverture de code
 test:
   stage: test
   image: minkael/d-a-t-a:latest
   script:
+    - echo "Exécution des migrations et des tests pour vérifier l'intégrité de l'application avec coverage"
     - python my_library_project/manage.py migrate
-    - python my_library_project/manage.py test books borrow users
+    - pip install coverage  # Installer coverage
+    - coverage run --source='.' my_library_project/manage.py test books borrow users  # Exécuter les tests avec coverage
+    - coverage xml -o coverage.xml  # Générer le rapport de couverture en XML
   only:
     - develop
+  artifacts:
+    paths:
+      - coverage.xml  # Conserve le rapport de couverture comme artefact
 
+
+# Étape SonarQube Check
 # Étape SonarQube Check
 sonarqube-check:
   stage: sonarqube-check
@@ -48,29 +56,14 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - sonar-scanner -Dsonar.projectKey=my_library_project -Dsonar.sources=. -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN
+    - sonar-scanner \
+        -Dsonar.projectKey=my_library_project \
+        -Dsonar.sources=. \
+        -Dsonar.host.url=$SONAR_HOST_URL \
+        -Dsonar.login=$SONAR_TOKEN \
+        -Dsonar.python.coverage.reportPaths=coverage.xml  # Fournir le chemin du rapport de couverture
   only:
     - merge_requests
     - master
     - main
     - develop
-
-# Étape SonarQube Vulnerability Report
-sonarqube-vulnerability-report:
-  stage: sonarqube-vulnerability-report
-  image: ubuntu:focal  # Spécifie l'image que tu utilises
-  script:
-    - apt-get update && apt-get install -y curl  # Installe curl
-    - 'curl -u "${SONAR_TOKEN}:" "${SONAR_HOST_URL}/api/issues/gitlab_sast_export?projectKey=my_library_project&branch=${CI_COMMIT_BRANCH}&pullRequest=${CI_MERGE_REQUEST_IID}" -o gl-sast-sonar-report.json'
-  allow_failure: true
-  only:
-    - merge_requests
-    - master
-    - main
-    - develop
-  artifacts:
-    expire_in: 1 day
-    reports:
-      sast: gl-sast-sonar-report.json
-  dependencies:
-    - sonarqube-check
