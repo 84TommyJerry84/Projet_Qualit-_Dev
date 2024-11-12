@@ -6,7 +6,7 @@ stages:
 variables:
   DJANGO_SETTINGS_MODULE: my_library_project.settings
   PYTHONUNBUFFERED: 1
-  SONAR_HOST_URL: "http://sonarqube:9000"  # Assurez-vous que cette URL est correcte
+  SONAR_HOST_URL: "https://sonar.info.univ-lyon1.fr" # Assurez-vous que cette URL est correcte
   SONAR_TOKEN: "${SONAR_TOKEN}"  # Variable d'environnement SonarQube pour le token d'accès
 
 # Étape de build
