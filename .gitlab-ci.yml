@@ -1,51 +1,83 @@
 stages:
   - build
   - test
-  - sonar
+  - sonarqube-check
+  - sonarqube-vulnerability-report
 
 variables:
   DJANGO_SETTINGS_MODULE: my_library_project.settings
   PYTHONUNBUFFERED: 1
-  SONAR_HOST_URL: "http://localhost:9000"  # Assurez-vous que cette URL est correcte
-  SONAR_TOKEN: "${SONAR_TOKEN}"  # Variable d'environnement SonarQube pour le token d'accès
+  SONAR_HOST_URL: "https://sonar.info.univ-lyon1.fr"  # URL de SonarQube de l'université
+  SONAR_TOKEN: "${SONAR_TOKEN}"  # Token SonarQube, vérifiez qu'il est bien configuré
 
 # Étape de build
 build:
   stage: build
-  image: minkael/d-a-t-a:latest  # Utilisez l'image déjà construite
+  image: minkael/d-a-t-a:latest
   script:
-    - apt-get update && apt-get install -y curl  # Installer curl
+    - apt-get update && apt-get install -y curl
     - echo "L'image minkael/d-a-t-a:latest est utilisée pour le build"
-    - echo "Lancer l'application Django pour vérifier le build"
-    - python my_library_project/manage.py migrate  # Appliquer les migrations (si nécessaire pour lancer le code)
-    - python my_library_project/manage.py runserver 0.0.0.0:8000 &  # Lancer l'application Django en arrière-plan
-    - sleep 10  # Attendre quelques secondes pour que le serveur démarre
-    - curl -f http://localhost:8000 || echo "Le serveur n'a pas pu démarrer"  # Tester l'accès à l'application
+    - python my_library_project/manage.py migrate
+    - python my_library_project/manage.py runserver 0.0.0.0:8000 &
+    - sleep 10
+    - curl -f http://localhost:8000 || echo "Le serveur n'a pas pu démarrer"
   only:
     - develop
 
-# Étape de test
+# Étape de test avec couverture de code
 test:
   stage: test
-  image: minkael/d-a-t-a:latest  # Utilisez la même image pour le test
+  image: minkael/d-a-t-a:latest
   script:
-    - echo "Exécution des migrations et des tests pour vérifier l'intégrité de l'application"
+    - echo "Exécution des migrations et des tests avec coverage pour mesurer la couverture de code"
     - python my_library_project/manage.py migrate
-    - python my_library_project/manage.py test books borrow users  # Exécuter les tests pour plusieurs applications
+    - pip install coverage  # Installer coverage
+    - coverage run --source='.' my_library_project/manage.py test books borrow users  # Exécuter les tests avec coverage
+    - coverage xml -o coverage.xml  # Générer le rapport de couverture en XML
   only:
+    - develop
+  artifacts:
+    paths:
+      - coverage.xml  # Conserver le rapport de couverture comme artefact
+
+# Étape SonarQube Check
+# Étape SonarQube Check
+sonarqube-check:
+  stage: sonarqube-check
+  image:
+    name: sonarsource/sonar-scanner-cli:5.0
+    entrypoint: [""]
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+    GIT_DEPTH: "0"
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+  script:
+    - sonar-scanner -Dsonar.projectKey=my_library_project -Dsonar.sources=. -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN -Dsonar.python.coverage.reportPaths=coverage.xml
+  only:
+    - merge_requests
+    - master
+    - main
     - develop
 
-# Étape SonarQube
-sonar:
-  stage: sonar
-  image: sonarsource/sonar-scanner-cli:latest
+# Étape SonarQube Vulnerability Report
+sonarqube-vulnerability-report:
+  stage: sonarqube-vulnerability-report
+  image: ubuntu:focal  # Spécifie l'image que tu utilises
   script:
-    - echo "Lancer l'analyse SonarQube pour la qualité du code"
-    - sonar-scanner \
-        -Dsonar.projectKey=my_library_project \
-        -Dsonar.sources=. \
-        -Dsonar.host.url=$SONAR_HOST_URL \
-        -Dsonar.login=$SONAR_TOKEN \
-        -Dsonar.python.coverage.reportPaths=coverage.xml  # Ajoute le chemin du rapport de couverture (si tu utilises un)
+    - apt-get update && apt-get install -y curl  # Installe curl
+    - 'curl -u "${SONAR_TOKEN}:" "${SONAR_HOST_URL}/api/issues/gitlab_sast_export?projectKey=my_library_project&branch=${CI_COMMIT_BRANCH}&pullRequest=${CI_MERGE_REQUEST_IID}" -o gl-sast-sonar-report.json'
+  allow_failure: true
   only:
+    - merge_requests
+    - master
+    - main
     - develop
+  artifacts:
+    expire_in: 1 day
+    reports:
+      sast: gl-sast-sonar-report.json
+  dependencies:
+    - sonarqube-check
