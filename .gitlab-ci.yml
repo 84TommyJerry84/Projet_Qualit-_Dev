@@ -41,6 +41,7 @@ test:
       - coverage.xml  # Conserver le rapport de couverture comme artefact
 
 # Étape SonarQube Check
+# Étape SonarQube Check
 sonarqube-check:
   stage: sonarqube-check
   image:
