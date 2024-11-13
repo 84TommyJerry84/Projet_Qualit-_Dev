@@ -8,7 +8,7 @@ variables:
   DJANGO_SETTINGS_MODULE: my_library_project.settings
   PYTHONUNBUFFERED: 1
   SONAR_HOST_URL: "https://sonar.info.univ-lyon1.fr"  # URL de SonarQube de l'université
-  SONAR_TOKEN: "${SONAR_TOKEN}"  # Token SonarQube, vérifiez qu'il est bien configuré
+  SONAR_TOKEN: "${SONAR_TOKEN}"  # Token SonarQube
 
 # Étape de build
 build:
@@ -21,8 +21,6 @@ build:
     - python my_library_project/manage.py runserver 0.0.0.0:8000 &
     - sleep 10
     - curl -f http://localhost:8000 || echo "Le serveur n'a pas pu démarrer"
-  only:
-    - develop
 
 # Étape de test avec couverture de code
 test:
@@ -34,13 +32,11 @@ test:
     - pip install coverage  # Installer coverage
     - coverage run --source='.' my_library_project/manage.py test books borrow users  # Exécuter les tests avec coverage
     - coverage xml -o coverage.xml  # Générer le rapport de couverture en XML
-  only:
-    - develop
+
   artifacts:
     paths:
       - coverage.xml  # Conserver le rapport de couverture comme artefact
 
-# Étape SonarQube Check
 # Étape SonarQube Check
 sonarqube-check:
   stage: sonarqube-check
@@ -56,25 +52,17 @@ sonarqube-check:
       - .sonar/cache
   script:
     - sonar-scanner -Dsonar.projectKey=my_library_project -Dsonar.sources=. -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN -Dsonar.python.coverage.reportPaths=coverage.xml
-  only:
-    - merge_requests
-    - master
-    - main
-    - develop
+
 
 # Étape SonarQube Vulnerability Report
 sonarqube-vulnerability-report:
   stage: sonarqube-vulnerability-report
-  image: ubuntu:focal  # Spécifie l'image que tu utilises
+  image: ubuntu:focal  # Spécifie l'image
   script:
     - apt-get update && apt-get install -y curl  # Installe curl
     - 'curl -u "${SONAR_TOKEN}:" "${SONAR_HOST_URL}/api/issues/gitlab_sast_export?projectKey=my_library_project&branch=${CI_COMMIT_BRANCH}&pullRequest=${CI_MERGE_REQUEST_IID}" -o gl-sast-sonar-report.json'
   allow_failure: true
-  only:
-    - merge_requests
-    - master
-    - main
-    - develop
+
   artifacts:
     expire_in: 1 day
     reports:
